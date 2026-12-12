@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elegance Luxury Salon | Etah</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root{--gold:#d5ad75;--dark:#171411;--cream:#f8f1e8}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,sans-serif;background:var(--cream);color:#241e18}
+header{height:85px;background:#171411;color:white;display:flex;align-items:center;justify-content:space-between;padding:0 7%;position:sticky;top:0;z-index:100}
+.logo{font-family:'Playfair Display';font-size:25px;color:var(--gold);letter-spacing:2px}
+.logo span{display:block;font:10px Poppins;letter-spacing:5px;text-align:center;color:white}
+nav{display:flex;gap:25px}
+nav a{color:white;text-decoration:none;font-size:12px}
+.admin-btn{border:1px solid var(--gold);color:var(--gold);padding:9px 17px;background:transparent;cursor:pointer}
+.hero{min-height:650px;background:linear-gradient(90deg,#100c0be8,#100c0b30),url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1800&q=85') center/cover;display:flex;align-items:center;padding:8%}
+.hero-content{max-width:650px;color:white}
+.eyebrow{color:var(--gold);letter-spacing:5px;font-size:12px;margin-bottom:25px}
+.hero h1{font:clamp(45px,7vw,83px) 'Playfair Display';line-height:1.12;margin-bottom:25px}
+.hero h1 em{color:var(--gold)}
+.hero p{color:#eee;line-height:2;font-size:14px}
+.gold-btn{display:inline-block;background:var(--gold);color:#171411;padding:15px 30px;text-decoration:none;margin-top:25px;font-size:12px;font-weight:600;letter-spacing:2px;border:0;cursor:pointer}
+section{padding:90px 7%}
+.section-head{text-align:center;margin-bottom:48px}
+.section-head small{color:#a67a42;letter-spacing:4px}
+.section-head h2{font:clamp(35px,5vw,52px) 'Playfair Display';margin-top:12px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.about-img{height:460px;background:url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1000&q=85') center/cover;box-shadow:20px 20px 0 var(--gold)}
+.about h2{font:48px 'Playfair Display';margin-bottom:20px}
+.about p{line-height:2;color:#74695e;font-size:14px}
+.services{background:#211b16;color:white}
+.services .section-head h2{color:white}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.service{padding:35px 25px;border:1px solid #65513b;transition:.4s;background:#29221c}
+.service:hover{transform:translateY(-10px);border-color:var(--gold)}
+.num{color:var(--gold);font:32px 'Playfair Display'}
+.service h3{font:25px 'Playfair Display';margin:17px 0}
+.service p{font-size:12px;color:#c8b9a8;line-height:2}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.gallery-item{height:270px;overflow:hidden;cursor:pointer;position:relative}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.gallery-item:hover img{transform:scale(1.13)}
+.gallery-item:after{content:'VIEW PHOTO';position:absolute;bottom:15px;left:15px;color:white;letter-spacing:2px;font-size:10px;text-shadow:0 2px 5px black}
+.visit{background:#211b16;color:white;text-align:center}
+.visit h2{font:48px 'Playfair Display';color:var(--gold);margin-bottom:20px}
+.visit p{font-size:13px;color:#ddd;line-height:2}
+.map-btn{display:inline-block;color:var(--gold);border:1px solid var(--gold);padding:13px 25px;margin-top:25px;text-decoration:none}
+footer{background:#100e0c;color:#aaa;text-align:center;padding:30px;font-size:11px;line-height:2}
+footer strong{color:var(--gold)}
+.float{position:fixed;right:15px;bottom:18px;z-index:90;display:flex;flex-direction:column;gap:10px}
+.float a{background:#188b54;color:white;text-decoration:none;padding:13px 18px;border-radius:30px;font-size:11px;box-shadow:0 5px 15px #0003}
+.float a.call{background:#a77c49}
+.lightbox{display:none;position:fixed;inset:0;background:#000f;z-index:500;align-items:center;justify-content:center}
+.lightbox img{max-width:88%;max-height:80vh;object-fit:contain}
+.lightbox button{position:absolute;background:none;border:0;color:white;font-size:38px;cursor:pointer}
+.close{right:25px;top:15px}.prev{left:15px}.next{right:15px}
+.admin-modal{display:none;position:fixed;inset:0;background:#000c;z-index:1000;align-items:center;justify-content:center;padding:15px}
+.admin-box{background:#f8f1e8;width:100%;max-width:750px;max-height:90vh;overflow:auto;padding:30px;position:relative}
+.admin-box h2{font:32px 'Playfair Display';margin-bottom:15px}
+.admin-box input,.admin-box textarea{width:100%;padding:12px;margin:7px 0 15px;border:1px solid #c9b99f;font:13px Poppins}
+.admin-box label{font-size:12px;font-weight:600}
+.admin-box button{padding:11px 17px;background:#211b16;color:white;border:0;cursor:pointer;margin:4px}
+.admin-box .gold-btn{background:var(--gold);color:#171411}
+.admin-close{position:absolute;right:20px;top:15px;font-size:25px;cursor:pointer}
+.admin-section{border-top:1px solid #d8c7af;padding-top:20px;margin-top:20px}
+.admin-item{background:white;padding:10px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;font-size:12px}
+#dashboard{display:none}
+@media(max-width:750px){
+header{padding:0 4%;height:75px}.logo{font-size:18px}nav{display:none}
+.hero{min-height:590px;padding:8% 6%}
+.about{grid-template-columns:1fr}.about-img{height:330px}
+.service-grid{grid-template-columns:1fr 1fr}
+.gallery-grid{grid-template-columns:repeat(2,1fr)}
+.gallery-item{height:210px}
+section{padding:65px 6%}
+}
+@media(max-width:420px){
+.service-grid{grid-template-columns:1fr}
+.hero h1{font-size:48px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">ELEGANCE <span>LUXURY SALON</span></div>
+<nav>
+<a href="#home">HOME</a>
+<a href="#about">ABOUT</a>
+<a href="#services">SERVICES</a>
+<a href="#gallery">GALLERY</a>
+<a href="#contact">CONTACT</a>
+</nav>
+<button class="admin-btn" onclick="openAdmin()">ADMIN</button>
+</header>
+
+<div class="hero" id="home">
+<div class="hero-content">
+<div class="eyebrow">THE ART OF BEAUTY & LUXURY</div>
+<h1>Discover Your <em>True</em> Elegance.</h1>
+<p>Experience luxury, beauty and confidence at Elegance Luxury Salon. Where every transformation tells a beautiful story.</p>
+<a href="#contact" class="gold-btn">EXPLORE OUR SALON →</a>
+</div>
+</div>
+
+<section id="about">
+<div class="about">
+<div class="about-img"></div>
+<div>
+<div class="eyebrow">WELCOME TO ELEGANCE</div>
+<h2>Beauty Is An Art. We Create It.</h2>
+<p id="aboutDisplay">Welcome to Elegance Luxury Salon, your destination for beauty, style and luxury in Etah. Our salon brings together elegance, creativity and a premium beauty experience.</p>
+<a href="#services" class="gold-btn">DISCOVER MORE</a>
+</div>
+</div>
+</section>
+
+<section class="services" id="services">
+<div class="section-head"><small>WHAT WE OFFER</small><h2>Our Luxury Services</h2></div>
+<div class="service-grid" id="serviceGrid"></div>
+</section>
+
+<section id="gallery">
+<div class="section-head"><small>OUR WORK</small><h2>Beauty Gallery</h2></div>
+<div class="gallery-grid" id="galleryGrid"></div>
+</section>
+
+<section class="visit" id="contact">
+<div class="eyebrow">YOUR BEAUTY DESTINATION</div>
+<h2>Visit Elegance</h2>
+<p>Elegance Luxury Salon<br>
+Santosh Nagar Gate No. 3, In Front of Railway Station,<br>
+Dinesh Nagar, Etah, Uttar Pradesh 207001</p>
+<a class="map-btn" target="_blank" href="https://maps.app.goo.gl/rGWmrqR9GYWCE59e9?g_st=aw">VIEW GOOGLE MAPS ↗</a>
+</section>
+
+<footer>
+<strong>ELEGANCE LUXURY SALON</strong><br>
+एलिगेंस लक्जरी सैलून<br>
+Etah, Uttar Pradesh 207001<br>
+© 2026 All Rights Reserved.
+</footer>
+
+<div class="float">
+<a id="waButton" href="https://wa.me/919999999999" target="_blank">WHATSAPP BOOKING</a>
+<a id="callButton" class="call" href="tel:+919999999999">CALL NOW</a>
+</div>
+
+<div class="lightbox" id="lightbox">
+<button class="close" onclick="closePhoto()">×</button>
+<button class="prev" onclick="changePhoto(-1)">‹</button>
+<img id="lightImage" alt="Gallery image">
+<button class="next" onclick="changePhoto(1)">›</button>
+</div>
+
+<div class="admin-modal" id="adminModal">
+<div class="admin-box">
+<span class="admin-close" onclick="closeAdmin()">×</span>
+
+<div id="login">
+<h2>Admin Login</h2>
+<p>Elegance Luxury Salon Dashboard</p>
+<label>Username</label>
+<input id="username" placeholder="Enter username">
+<label>Password</label>
+<input id="password" type="password" placeholder="Enter password">
+<button class="gold-btn" onclick="login()">LOGIN TO DASHBOARD</button>
+<p id="loginError" style="color:red;font-size:12px"></p>
+<p style="font-size:11px;margin-top:12px">Demo Username: admin<br>Demo Password: 1234</p>
+</div>
+
+<div id="dashboard">
+<h2>Admin Dashboard</h2>
+<p>Manage your salon website.</p>
+
+<div class="admin-section">
+<h3>Update About Section</h3>
+<label>About Text</label>
+<textarea id="aboutText" rows="3"></textarea>
+<button class="gold-btn" onclick="saveAbout()">SAVE ABOUT</button>
+</div>
+
+<div class="admin-section">
+<h3>Add New Service</h3>
+<input id="serviceName" placeholder="Service name">
+<textarea id="serviceDesc" placeholder="Service description"></textarea>
+<button class="gold-btn" onclick="addService()">ADD SERVICE</button>
+<div id="adminServices"></div>
+</div>
+
+<div class="admin-section">
+<h3>Add Gallery Photo</h3>
+<p style="font-size:11px">Paste a public image URL below.</p>
+<input id="photoURL" placeholder="Image URL (https://...)">
+<button class="gold-btn" onclick="addPhoto()">ADD PHOTO</button>
+<div id="adminPhotos"></div>
+</div>
+
+<div class="admin-section">
+<h3>Change WhatsApp / Call Number</h3>
+<input id="phoneNumber" placeholder="Number with country code">
+<button class="gold-btn" onclick="savePhone()">SAVE NUMBER</button>
+</div>
+
+<div class="admin-section">
+<button onclick="logout()" style="background:#a22">LOGOUT</button>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+const defaultServices=[
+{name:"Hair Styling",desc:"Beautiful hairstyles and professional hair styling for every occasion."},
+{name:"Bridal Makeup",desc:"A luxurious bridal makeover for your most special moments."},
+{name:"Skin Care",desc:"Refresh and pamper your skin with beauty treatments."},
+{name:"Hair Treatments",desc:"Give your hair the care, shine and nourishment it deserves."},
+{name:"Party Makeup",desc:"Get ready to shine at every celebration and special event."},
+{name:"Beauty Treatments",desc:"A complete beauty experience designed around your style."}
+];
+
+const defaultPhotos=[
+"https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=700",
+"https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=700",
+"https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=700",
+"https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?w=700",
+"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=700",
+"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=700",
+"https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=700",
+"https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=700"
+];
+
+function load(key,fallback){
+try{
+const value=localStorage.getItem(key);
+return value?JSON.parse(value):fallback;
+}catch(e){return fallback}
+}
+
+let services=load("eleganceServices",defaultServices);
+let photos=load("elegancePhotos",defaultPhotos);
+let currentPhoto=0;
+
+function escapeHTML(str){
+return String(str).replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+}
+
+function render(){
+document.getElementById("serviceGrid").innerHTML=services.map((s,i)=>`
+<div class="service">
+<div class="num">${String(i+1).padStart(2,"0")}</div>
+<h3>${escapeHTML(s.name)}</h3>
+<p>${escapeHTML(s.desc)}</p>
+</div>`).join("");
+
+document.getElementById("galleryGrid").innerHTML=photos.map((p,i)=>`
+<div class="gallery-item" onclick="showPhoto(${i})">
+<img src="${escapeHTML(p)}" loading="lazy" alt="Salon gallery photo">
+</div>`).join("");
+
+const about=localStorage.getItem("eleganceAbout")||
+"Welcome to Elegance Luxury Salon, your destination for beauty, style and luxury in Etah. Our salon brings together elegance, creativity and a premium beauty experience.";
+
+document.getElementById("aboutDisplay").textContent=about;
+
+const phone=localStorage.getItem("elegancePhone")||"919999999999";
+document.getElementById("waButton").href="https://wa.me/"+phone;
+document.getElementById("callButton").href="tel:+"+phone;
+}
+
+function openAdmin(){
+document.getElementById("adminModal").style.display="flex";
+}
+function closeAdmin(){
+document.getElementById("adminModal").style.display="none";
+}
+
+function login(){
+if(document.getElementById("username").value==="admin" &&
+document.getElementById("password").value==="1234"){
+document.getElementById("login").style.display="none";
+document.getElementById("dashboard").style.display="block";
+renderAdmin();
+}else{
+document.getElementById("loginError").textContent="Incorrect username or password!";
+}
+}
+
+function logout(){
+document.getElementById("login").style.display="block";
+document.getElementById("dashboard").style.display="none";
+document.getElementById("username").value="";
+document.getElementById("password").value="";
+}
+
+function renderAdmin(){
+document.getElementById("aboutText").value=
+localStorage.getItem("eleganceAbout")||document.getElementById("aboutDisplay").textContent;
+
+document.getElementById("adminServices").innerHTML=services.map((s,i)=>`
+<div class="admin-item">${escapeHTML(s.name)}
+<button onclick="deleteService(${i})">DELETE</button>
+</div>`).join("");
+
+document.getElementById("adminPhotos").innerHTML=photos.map((p,i)=>`
+<div class="admin-item">Photo ${i+1}
+<button onclick="deletePhoto(${i})">DELETE</button>
+</div>`).join("");
+
+document.getElementById("phoneNumber").value=
+localStorage.getItem("elegancePhone")||"919999999999";
+}
+
+function addService(){
+const name=document.getElementById("serviceName").value.trim();
+const desc=document.getElementById("serviceDesc").value.trim();
+if(!name||!desc)return alert("Enter service name and description");
+
+services.push({name,desc});
+localStorage.setItem("eleganceServices",JSON.stringify(services));
+document.getElementById("serviceName").value="";
+document.getElementById("serviceDesc").value="";
+render();renderAdmin();
+}
+
+function deleteService(i){
+if(confirm("Delete this service?")){
+services.splice(i,1);
+localStorage.setItem("eleganceServices",JSON.stringify(services));
+render();renderAdmin();
+}
+}
+
+function addPhoto(){
+const url=document.getElementById("photoURL").value.trim();
+if(!/^https:\/\/\S+/i.test(url))return alert("Enter a valid HTTPS image URL");
+
+photos.push(url);
+localStorage.setItem("elegancePhotos",JSON.stringify(photos));
+document.getElementById("photoURL").value="";
+render();renderAdmin();
+}
+
+function deletePhoto(i){
+if(confirm("Delete this photo?")){
+photos.splice(i,1);
+localStorage.setItem("elegancePhotos",JSON.stringify(photos));
+render();renderAdmin();
+}
+}
+
+function saveAbout(){
+const v=document.getElementById("aboutText").value.trim();
+if(!v)return alert("About text cannot be empty");
+localStorage.setItem("eleganceAbout",v);
+render();
+alert("About section updated!");
+}
+
+function savePhone(){
+const p=document.getElementById("phoneNumber").value.replace(/\D/g,"");
+if(p.length<10||p.length>15)return alert("Enter a valid number with country code");
+localStorage.setItem("elegancePhone",p);
+render();
+alert("Contact number updated!");
+}
+
+function showPhoto(i){
+currentPhoto=i;
+document.getElementById("lightImage").src=photos[i];
+document.getElementById("lightbox").style.display="flex";
+}
+function closePhoto(){
+document.getElementById("lightbox").style.display="none";
+}
+function changePhoto(dir){
+if(!photos.length)return;
+currentPhoto=(currentPhoto+dir+photos.length)%photos.length;
+document.getElementById("lightImage").src=photos[currentPhoto];
+}
+
+document.addEventListener("keydown",e=>{
+if(e.key==="Escape"){
+closePhoto();
+closeAdmin();
+}
+if(document.getElementById("lightbox").style.display==="flex"){
+if(e.key==="ArrowRight")changePhoto(1);
+if(e.key==="ArrowLeft")changePhoto(-1);
+}
+});
+
+document.getElementById("lightbox").addEventListener("click",e=>{
+if(e.target.id==="lightbox")closePhoto();
+});
+
+render();
+</script>
+</body>
+</html>
